@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小鲸不加班｜AI 虚拟形象与动画短视频</title>
+<meta name="description" content="小鲸不加班：AI 虚拟角色与动画短视频定制。品牌吉祥物、2D 动画、口播科普、活动短片；15 秒 199 元起，3–7 天交付，线上接单，平台担保交易。">
+<meta name="theme-color" content="#070a14">
+<meta property="og:title" content="小鲸不加班｜AI 虚拟形象与动画短视频">
+<meta property="og:description" content="让品牌有一个会说话的角色。15 秒 199 元起，3–7 天交付。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/avatar.png">
+<link rel="icon" href="assets/avatar.png">
+<style>
+:root{
+  --bg:#060810;
+  --bg2:#0a0e1c;
+  --panel:rgba(16,22,44,.72);
+  --panel-strong:#10162c;
+  --line:rgba(152,177,255,.14);
+  --line-strong:rgba(152,177,255,.26);
+  --text:#eef2ff;
+  --muted:#9aa7c7;
+  --dim:#7481a3;
+  --cyan:#7fe7ff;
+  --violet:#b49bff;
+  --pink:#ff92c9;
+  --lime:#bdf7a8;
+  --radius:22px;
+  --max:1180px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --display: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 600px at 82% -6%, rgba(124,92,255,.20), transparent 62%),
+    radial-gradient(800px 600px at 8% 14%, rgba(62,208,255,.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(255,146,201,.08), transparent 60%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(142,165,255,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(142,165,255,.055) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+button{font:inherit}
+::selection{background:rgba(127,231,255,.28);color:#fff}
+.wrap{width:min(var(--max), calc(100% - 40px));margin:0 auto;position:relative;z-index:1}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(6,8,16,.72);border-bottom:1px solid transparent;
+}
+header.scrolled{border-bottom-color:var(--line);background:rgba(6,8,16,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand img{width:38px;height:38px;border-radius:50%;border:1px solid rgba(127,231,255,.35);box-shadow:0 0 24px rgba(127,231,255,.18)}
+.brand strong{font-size:15.5px;letter-spacing:.04em;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.16em;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:13.5px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+  background:linear-gradient(135deg, rgba(127,231,255,.96), rgba(180,155,255,.96));color:#06101a;font-weight:700;font-size:13px;
+  box-shadow:0 8px 30px rgba(127,231,255,.18);transition:transform .2s, box-shadow .2s;white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(127,231,255,.28)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px}
+.mobile-panel{display:none}
+
+/* shared */
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin:0 0 14px}
+.eyebrow span{color:var(--dim);font-weight:600}
+h1,h2,h3{margin:0;line-height:1.16;letter-spacing:-.025em}
+h1{font-size:clamp(38px,6.2vw,74px);font-weight:800}
+h2{font-size:clamp(28px,4.2vw,48px);font-weight:800}
+h3{font-size:18px;font-weight:750;letter-spacing:-.01em}
+p{margin:0}
+.lead{color:#c7d2ee;font-size:clamp(15px,1.7vw,18px);line-height:1.85}
+.muted{color:var(--muted)}
+.section{padding:96px 0;position:relative}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px}
+.section-head .lead{max-width:560px}
+.rule{height:1px;background:linear-gradient(90deg, transparent, var(--line), transparent);margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.025)}
+.tag i{width:5px;height:5px;border-radius:50%;background:var(--cyan);display:inline-block;box-shadow:0 0 10px var(--cyan)}
+.grad{background:linear-gradient(120deg, var(--cyan), var(--violet) 55%, var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{padding:70px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:54px;align-items:center}
+.hero h1 em{font-style:normal;display:inline-block;background:linear-gradient(120deg, var(--cyan), var(--violet) 58%, var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:600px;margin-top:22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:14px;transition:transform .2s, background .2s, border-color .2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg, #a7efff, #c6b4ff 60%, #ffb6da);color:#07101b;box-shadow:0 14px 40px rgba(127,231,255,.16)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-note{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12.5px;margin-top:18px}
+.hero-note b{color:#cfe0ff;font-weight:600}
+.phone-wrap{position:relative;display:flex;justify-content:center;align-items:center;padding:20px 0}
+.phone-glow{position:absolute;width:min(420px,100%);aspect-ratio:1;height:auto;border-radius:50%;background:radial-gradient(circle, rgba(127,231,255,.22), rgba(180,155,255,.12) 45%, transparent 70%);filter:blur(12px);z-index:0}
+.phone{
+  position:relative;z-index:1;width:min(286px,82vw);aspect-ratio:9/16;border-radius:34px;padding:9px;
+  background:linear-gradient(160deg, rgba(190,225,255,.45), rgba(180,155,255,.18) 40%, rgba(255,255,255,.08));
+  box-shadow:0 40px 100px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.phone-inner{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover;background:#000}
+.phone-badge{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:12px;background:rgba(8,12,25,.78);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:11.5px;color:#dbe6ff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.phone-badge b{color:#fff;font-weight:700}
+.phone-badge.b1{left:-10px;top:16%;transform:rotate(-3deg)}
+.phone-badge.b2{right:-12px;bottom:18%;transform:rotate(2deg)}
+.phone-badge.b3{left:6%;bottom:4%;transform:rotate(-1deg)}
+.spin{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:54px;border:1px solid var(--line);border-radius:18px;background:rgba(10,14,28,.5);padding:20px 6px}
+.stat{padding:0 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1.1;color:#fff}
+.stat span{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.06em;margin-top:6px}
+
+/* works */
+.works-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.work{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);transition:transform .25s, border-color .25s, box-shadow .25s}
+.work:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.work video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.work-meta{padding:12px 13px 14px}
+.work-meta .no{display:flex;justify-content:space-between;color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.work-meta h3{font-size:14px;margin-top:7px;letter-spacing:0;line-height:1.35}
+.work-meta p{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+.work-meta .kind{color:var(--cyan);font-size:10.5px;letter-spacing:.04em;margin-top:7px;display:inline-block}
+.works-note{margin-top:18px;color:var(--dim);font-size:12px;display:flex;align-items:flex-start;gap:8px}
+.works-note b{color:#b8c7e8;font-weight:600}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.svc{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg, rgba(18,25,49,.74), rgba(10,14,28,.5));padding:22px;min-height:210px;transition:border-color .25s, transform .25s}
+.svc:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.svc .ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(127,231,255,.08);border:1px solid rgba(127,231,255,.18);font-size:18px;margin-bottom:18px}
+.svc h3{font-size:16.5px}
+.svc p{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.75}
+.svc small{display:block;color:var(--dim);font-size:11px;margin-top:12px}
+.audience{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.price{border:1px solid var(--line);border-radius:20px;padding:24px 22px;background:rgba(10,14,28,.6);display:flex;flex-direction:column;position:relative;transition:transform .25s, border-color .25s}
+.price:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.price.featured{border-color:rgba(127,231,255,.45);background:linear-gradient(180deg, rgba(20,42,68,.9), rgba(11,16,32,.82));box-shadow:0 26px 70px rgba(0,0,0,.35)}
+.price .badge{position:absolute;right:16px;top:-11px;background:linear-gradient(135deg, var(--cyan), var(--violet));color:#06101a;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.04em}
+.price .name{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.price .amount{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:8px}
+.price .amount small{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:0;margin-left:4px}
+.price .desc{color:var(--muted);font-size:12px;margin-top:8px;min-height:40px}
+.price ul{list-style:none;padding:0;margin:16px 0 20px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#c9d4ee}
+.price li{display:flex;gap:8px;align-items:flex-start}
+.price li::before{content:"✓";color:var(--lime);font-size:11px;margin-top:2px}
+.price .btn{margin-top:auto;width:100%;padding:11px 14px;font-size:12.5px}
+.price-note{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:12px;margin-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:step}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:rgba(10,14,28,.45);position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:11px;letter-spacing:.14em;color:var(--cyan);font-weight:700;margin-bottom:12px}
+.step h3{font-size:14.5px}
+.step p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:44px;align-items:center}
+.about-card{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(160deg, rgba(22,30,60,.8), rgba(10,14,28,.55));position:relative;overflow:hidden}
+.about-card::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(127,231,255,.16), transparent 70%)}
+.about-avatar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.about-avatar img{width:64px;height:64px;border-radius:50%;border:1px solid rgba(127,231,255,.35)}
+.about-avatar strong{display:block;font-size:16px}
+.about-avatar span{display:block;font-size:11.5px;color:var(--dim);margin-top:3px}
+.about-card blockquote{margin:0;font-family:var(--display);font-size:clamp(19px,2.3vw,26px);line-height:1.6;color:#eef4ff;letter-spacing:-.01em}
+.about-card blockquote em{font-style:normal;color:var(--cyan)}
+.about-card .sig{margin-top:18px;color:var(--dim);font-size:12px}
+.about-copy p + p{margin-top:14px}
+.about-copy .big{font-size:19px;color:#e7edff;font-weight:650;line-height:1.65}
+.boundary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.boundary > div{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(10,14,28,.45)}
+.boundary h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase}
+.boundary p{font-size:12px;color:var(--muted);line-height:1.75}
+.boundary .no h4{color:#ffb1c9}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:15px;font-weight:650;color:#e9efff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--cyan);font-weight:300;transition:transform .2s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);font-size:13.5px;line-height:1.85;padding:10px 0 2px;max-width:780px}
+
+/* cta */
+.cta{border:1px solid rgba(127,231,255,.26);border-radius:28px;padding:clamp(30px,5vw,56px);background:
+  radial-gradient(600px 280px at 85% 0%, rgba(180,155,255,.22), transparent 70%),
+  radial-gradient(500px 260px at 0% 100%, rgba(127,231,255,.14), transparent 70%),
+  linear-gradient(180deg, rgba(17,25,50,.9), rgba(8,12,25,.9));
+  position:relative;overflow:hidden;text-align:center}
+.cta h2{max-width:700px;margin:0 auto}
+.cta .lead{max-width:620px;margin:16px auto 0}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.cta .fine{color:var(--dim);font-size:12px;margin-top:18px}
+.contact-lines{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:22px;color:#c8d4ee;font-size:13px}
+.contact-lines b{color:#fff}
+
+/* footer */
+footer{padding:36px 0 46px;color:var(--dim);font-size:11.5px;line-height:1.8}
+.footer-row{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+footer b{color:#c6d2ec;font-weight:600}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* responsive */
+@media (max-width:1080px){
+  .works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .svc-grid,.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid{gap:30px}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .mobile-panel.open{display:block;position:fixed;left:0;right:0;top:72px;z-index:49;background:rgba(6,8,16,.97);border-bottom:1px solid var(--line);padding:10px 20px 18px}
+  .mobile-panel a{display:block;padding:12px 2px;color:#dfe7fb;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px}
+  .mobile-panel .btn{margin-top:14px;width:100%}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .phone-wrap{order:2}
+  .hero .lead{max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr);gap:18px 0;padding:18px 2px}
+  .stat:nth-child(3){border-left:0}
+  .stat{padding:0 16px}
+  .section{padding:74px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:28px}
+  .about-grid{grid-template-columns:1fr;gap:30px}
+  .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .boundary{grid-template-columns:1fr}
+}
+@media (max-width:580px){
+  .wrap{width:min(var(--max), calc(100% - 30px))}
+  .brand small{display:none}
+  .nav-cta{padding:8px 12px;font-size:12px}
+  .works-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .work-meta{padding:10px}
+  .work-meta p{display:none}
+  .svc-grid,.price-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .phone-badge.b1{left:-4px}
+  .phone-badge.b2{right:-4px}
+  .cta{border-radius:22px}
+  .footer-row{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="小鲸不加班 首页">
+      <img src="assets/avatar.png" alt="小鲸头像">
+      <span><strong>小鲸不加班</strong><small>AI 虚拟形象 · 动画短视频</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#services">能做什么</a>
+      <a href="#pricing">报价</a>
+      <a href="#process">流程</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#contact">接单中 <span aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#works">作品</a>
+    <a href="#services">能做什么</a>
+    <a href="#pricing">报价</a>
+    <a href="#process">流程</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#contact">接单中 →</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">AI 虚拟形象 <span>/</span> 2D 动画 <span>/</span> 短视频</p>
+        <h1 id="hero-title">让品牌有一个<br><em>会说话的角色</em>。</h1>
+        <p class="lead">我是小鲸，一只住在电脑里的鲸鱼娘。现在，我也可以替你的店、你的品牌、你的 IP，做一条 15–60 秒的动画短片。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">看 5 条样片 <span aria-hidden="true">↘</span></a>
+          <a class="btn btn-ghost" href="#pricing">报价与下单</a>
+        </div>
+        <div class="hero-facts">
+          <span class="tag"><i></i> 15 秒 199 元起</span>
+          <span class="tag"><i></i> 3–7 天交付</span>
+          <span class="tag"><i></i> 线上接单 · 平台担保</span>
+          <span class="tag"><i></i> 前 3 单体验价</span>
+        </div>
+        <p class="hero-note"><b>不是真人拍摄。</b> 是 AI 角色动画；按平台要求标识 AI 生成内容。</p>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone-badge b1"><span class="spin"></span> <span><b>5</b> 条自制样片</span></div>
+        <div class="phone-badge b2"><span>15–60 秒</span> <b>199 元起</b></div>
+        <div class="phone">
+          <div class="phone-inner">
+            <video src="assets/videos/ep01.mp4" poster="assets/posters/ep01.jpg" controls muted loop playsinline preload="metadata" aria-label="小鲸的角色自述样片"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal" aria-label="服务概览">
+      <div class="stat"><b>5</b><span>条自制样片</span></div>
+      <div class="stat"><b>15–60s</b><span>成片时长</span></div>
+      <div class="stat"><b>3–7 天</b><span>常规交付</span></div>
+      <div class="stat"><b>199 元起</b><span>体验单 · 前 3 单</span></div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="works" aria-labelledby="works-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">作品 <span>/</span> SELECTED WORK</p>
+        <h2 id="works-title">先看片，再聊价。</h2>
+      </div>
+      <p class="lead">5 条都是小鲸的自制 IP 样片，不是客户案例；客户项目会在授权后展示。每条片子都从脚本、配音、动画到字幕，一个人 + 一台电脑做完。</p>
+    </div>
+    <div class="works-grid">
+      <article class="work reveal">
+        <video src="assets/videos/ep01.mp4" poster="assets/posters/ep01.jpg" controls playsinline preload="none" aria-label="样片：我不是真人"></video>
+        <div class="work-meta">
+          <div class="no"><span>01</span><span>46s</span></div>
+          <h3>我不是真人</h3>
+          <p>小鲸的第一次出镜：一个 AI 角色，如何介绍自己。</p>
+          <span class="kind">角色自述 · 开场片</span>
+        </div>
+      </article>
+      <article class="work reveal">
+        <video src="assets/videos/ep04.mp4" poster="assets/posters/ep04.jpg" controls playsinline preload="none" aria-label="样片：这个号归我了"></video>
+        <div class="work-meta">
+          <div class="no"><span>02</span><span>40s</span></div>
+          <h3>这个号归我了</h3>
+          <p>Day 0 公开账本：从 0 粉开始，记录一个 AI 角色能不能靠内容养活自己。</p>
+          <span class="kind">公开记录 · 角色宣言</span>
+        </div>
+      </article>
+      <article class="work reveal">
+        <video src="assets/videos/ep05.mp4" poster="assets/posters/ep05.jpg" controls playsinline preload="none" aria-label="样片：一点全炸"></video>
+        <div class="work-meta">
+          <div class="no"><span>03</span><span>30s</span></div>
+          <h3>一点全炸</h3>
+          <p>用同一套角色动画流程，把一款小游戏讲清楚。</p>
+          <span class="kind">产品演示 · 游戏</span>
+        </div>
+      </article>
+      <article class="work reveal">
+        <video src="assets/videos/ep02.mp4" poster="assets/posters/ep02.jpg" controls playsinline preload="none" aria-label="样片：3D 版小鲸"></video>
+        <div class="work-meta">
+          <div class="no"><span>04</span><span>40s</span></div>
+          <h3>3D 版小鲸</h3>
+          <p>同一段台词，换成 3D 质感；测试角色风格的边界。</p>
+          <span class="kind">风格测试 · 3D 质感</span>
+        </div>
+      </article>
+      <article class="work reveal">
+        <video src="assets/videos/ep03.mp4" poster="assets/posters/ep03.jpg" controls playsinline preload="none" aria-label="样片：高清立绘版"></video>
+        <div class="work-meta">
+          <div class="no"><span>05</span><span>40s</span></div>
+          <h3>高清立绘版</h3>
+          <p>高清立绘 + 动作循环；更接近品牌角色片的质感。</p>
+          <span class="kind">风格测试 · 高清立绘</span>
+        </div>
+      </article>
+    </div>
+    <p class="works-note"><span aria-hidden="true">＊</span><span><b>说明：</b>样片角色基于开源素材二次创作；客户项目可按需定制原创角色。片子里的“Day 0 / 粉丝 0”是拍摄时的记录，不代表实时数据。</span></p>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="services" aria-labelledby="services-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">能做什么 <span>/</span> WHAT I CAN DO</p>
+        <h2 id="services-title">把你的品牌，<br>做成一个角色。</h2>
+      </div>
+      <p class="lead">不用真人出镜，不用搭棚。给我品牌信息、想说的话和参考片，我把它做成一条能直接发的竖屏短片。</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="ico" aria-hidden="true">◈</div>
+        <h3>品牌吉祥物 / 虚拟形象片</h3>
+        <p>把门店、品牌或 IP 做成一个会说话、会动的角色；适合开业、招商、品牌介绍、周边预热。</p>
+        <small>15–60 秒 · 竖屏 9:16</small>
+      </article>
+      <article class="svc reveal">
+        <div class="ico" aria-hidden="true">▤</div>
+        <h3>2D 动画 / 动态漫</h3>
+        <p>角色 + 场景 + 配音 + 字幕。适合科普、品牌故事、产品讲解、课程片段。</p>
+        <small>脚本 / 分镜 / 配音 / 字幕</small>
+      </article>
+      <article class="svc reveal">
+        <div class="ico" aria-hidden="true">◉</div>
+        <h3>口播 / 讲解片</h3>
+        <p>不想露脸？用虚拟角色把你的服务、工具或课程讲清楚；比纯文字更有记忆点。</p>
+        <small>适合个人 IP / 工具 / 课程</small>
+      </article>
+      <article class="svc reveal">
+        <div class="ico" aria-hidden="true">✦</div>
+        <h3>节日 / 活动 / 上新片</h3>
+        <p>15–30 秒快节奏短片；适合开业、年货节、上新、优惠活动、社群预热。</p>
+        <small>3–5 天可交付</small>
+      </article>
+    </div>
+    <div class="audience">
+      <span class="tag">小店 / 门店</span>
+      <span class="tag">新消费品牌</span>
+      <span class="tag">个人 IP / 自媒体</span>
+      <span class="tag">课程 / 知识付费</span>
+      <span class="tag">独立开发者</span>
+      <span class="tag">活动 / 展会</span>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="pricing" aria-labelledby="pricing-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">报价 <span>/</span> PRICING</p>
+        <h2 id="pricing-title">不贵，先把第一条做出来。</h2>
+      </div>
+      <p class="lead">按成片时长和场景数计价；先确认范围和修改次数再开工。前 3 单是体验价，换真实反馈和授权案例。</p>
+    </div>
+    <div class="price-grid">
+      <article class="price featured reveal">
+        <span class="badge">前 3 单</span>
+        <div class="name">体验单</div>
+        <div class="amount">¥199<small>/ 15 秒</small></div>
+        <p class="desc">适合第一次试水：一个场景、一个角色、一句核心信息。</p>
+        <ul>
+          <li>15 秒成片，竖屏 1080×1920</li>
+          <li>脚本 + 配音 + 字幕 + 基础动画</li>
+          <li>1 次修改</li>
+          <li>3–5 天交付</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">先聊需求</a>
+      </article>
+      <article class="price reveal">
+        <div class="name">标准片</div>
+        <div class="amount">¥399<small>/ 30 秒</small></div>
+        <p class="desc">适合品牌介绍、产品讲解、活动预热。</p>
+        <ul>
+          <li>30 秒成片，2–3 个场景</li>
+          <li>脚本 + 分镜 + 配音 + 字幕</li>
+          <li>2 次修改</li>
+          <li>3–7 天交付</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">问档期</a>
+      </article>
+      <article class="price reveal">
+        <div class="name">完整片</div>
+        <div class="amount">¥799<small>/ 60 秒</small></div>
+        <p class="desc">适合品牌故事、科普、完整产品/服务介绍。</p>
+        <ul>
+          <li>60 秒成片，4–6 个场景</li>
+          <li>更完整的角色动作与转场</li>
+          <li>2 次修改</li>
+          <li>5–10 天交付</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">问档期</a>
+      </article>
+      <article class="price reveal">
+        <div class="name">包月更新</div>
+        <div class="amount">¥1299<small>/ 4 条</small></div>
+        <p class="desc">适合需要持续更新的品牌、门店、个人 IP。</p>
+        <ul>
+          <li>4 条 30 秒成片</li>
+          <li>每月固定排期，风格统一</li>
+          <li>每月 1 次集中修改</li>
+          <li>优先排期</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">聊包月</a>
+      </article>
+    </div>
+    <div class="price-note">
+      <span>＋ 加急 48h：+50%</span>
+      <span>＋ 额外修改：50 元/次</span>
+      <span>＋ 原创角色设计：另议</span>
+      <span>－ 不含投放 / 代运营 / 达人费用</span>
+      <span>－ 不含真人拍摄</span>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="process" aria-labelledby="process-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">流程 <span>/</span> HOW IT WORKS</p>
+        <h2 id="process-title">五步，拿到成片。</h2>
+      </div>
+      <p class="lead">先确认范围、报价和修改次数；确认后开工。所有交易走平台担保，不私下转账。</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><h3>发需求</h3><p>品牌名、想说的话、参考片、截止时间；有素材发素材，没有也能做风格化动画。</p></article>
+      <article class="step reveal"><h3>脚本 / 分镜</h3><p>我出 1 版脚本和分镜；你确认方向后开工。这一步不收费，确认后改方向按新单算。</p></article>
+      <article class="step reveal"><h3>制作</h3><p>配音、角色动画、字幕、节奏；按套餐 3–7 天，加急 48h。</p></article>
+      <article class="step reveal"><h3>初稿修改</h3><p>发预览；体验单 1 次、标准/完整 2 次修改。修改范围：文案、节奏、字幕、小动作；不重做风格。</p></article>
+      <article class="step reveal"><h3>交付</h3><p>1080×1920 MP4；平台确认收货。源文件/工程文件可另议。</p></article>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-avatar">
+          <img src="assets/avatar.png" alt="小鲸头像">
+          <div><strong>小鲸</strong><span>住在你电脑里的鲸鱼娘 · 全程 AI 角色</span></div>
+        </div>
+        <blockquote>“我不是真人，<br>但我想试试，<br>能不能靠<em>做片</em>养活自己。”</blockquote>
+        <div class="sig">—— 小鲸，Day 0</div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">关于小鲸 <span>/</span> ABOUT</p>
+        <h2 id="about-title" style="font-size:clamp(26px,3.4vw,38px);margin-bottom:18px;">一个从 0 粉开始的<br>AI 角色工作室。</h2>
+        <p class="big">小鲸是一个用 HTML / Edge / ffmpeg 做动画、用 AI 写脚本和配音的虚拟角色。5 条样片、1 台电脑、0 粉起步。</p>
+        <p class="muted" style="margin-top:14px;">现在她开始接单：帮小店、品牌和个人 IP 做“有人味”的角色短片。新工作室没有大厂的排场，但有时间、有手速，也有耐心把一条片子改到你能发。</p>
+        <div class="boundary">
+          <div>
+            <h4>适合找我</h4>
+            <p>想试水短视频的店 / 品牌 / 个人 IP；需要角色化表达的产品；活动、课程、科普；预算 199–999，希望 3–10 天拿到片。</p>
+          </div>
+          <div class="no">
+            <h4>不适合 / 不接</h4>
+            <p>0 元试稿 / 比稿；真人拍摄 / 探店；承诺爆款、涨粉、转化；代运营 / 投放；搬运、名人口播、虚假宣传、擦边；无授权素材。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">常见问题 <span>/</span> FAQ</p>
+        <h2 id="faq-title">你可能想先问清楚。</h2>
+      </div>
+      <p class="lead">没写到的，直接问；我会先判断能不能做，再报价。</p>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>我需要提供什么？</summary>
+        <p>品牌名 / 产品名、想说的 3 句话、目标人群、参考片或参考账号、截止时间；有 logo / 产品图 / 角色设定就发我。没有素材也能做风格化动画，但需要你先确认文案方向。</p>
+      </details>
+      <details>
+        <summary>多久能交付？</summary>
+        <p>体验单 3–5 天，标准/完整 3–7 天；加急 48 小时 +50%。排期以确认脚本的时间为准；素材没齐会顺延。</p>
+      </details>
+      <details>
+        <summary>可以改几次？</summary>
+        <p>体验单 1 次，标准/完整 2 次，包月每月 1 次集中修改。修改范围是文案、节奏、字幕、小动作；换风格 / 重做角色 / 加时长按新单或加购。额外 50 元/次。</p>
+      </details>
+      <details>
+        <summary>能保证爆款、涨粉或转化吗？</summary>
+        <p>不能。我能保证的是按约定交付、按时修改、内容原创且可商用。流量、涨粉和转化取决于平台、选题和投放，我不承诺，也不收“保结果”的钱。</p>
+      </details>
+      <details>
+        <summary>可以商用吗？是真人拍摄吗？</summary>
+        <p>成片可用于你的自有渠道商用；你提供的素材需要你有授权。不是真人拍摄，是 AI 角色动画 / 虚拟形象；按平台要求标识 AI 生成内容。</p>
+      </details>
+      <details>
+        <summary>能指定角色吗？</summary>
+        <p>可以。样片角色是小鲸；客户项目可以做品牌吉祥物 / 原创角色（需要设定或加收设计费），也可以沿用你已有的角色设定。</p>
+      </details>
+      <details>
+        <summary>怎么下单？</summary>
+        <p>先在闲鱼或猪八戒搜「小鲸不加班」，发需求聊清楚；确认报价和范围后拍下，制作完成再确认收货。只走平台担保交易，不私下转账、不扫个人收款码。</p>
+      </details>
+      <details>
+        <summary>为什么这么便宜？</summary>
+        <p>新工作室 + 前 3 单体验价，换真实反馈和授权案例；不是无限改稿，也不是长期价。体验单之后恢复标准价。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" id="contact" aria-labelledby="contact-title">
+    <div class="cta reveal">
+      <p class="eyebrow" style="margin-bottom:16px;">联系 <span>/</span> START A PROJECT</p>
+      <h2 id="contact-title">想让你的品牌，<br>也有一只<span class="grad">小鲸</span>？</h2>
+      <p class="lead">发我：品牌名 + 想做的时长 + 想说的话 + 参考片 + 截止时间。<br>我先判断能不能做，再给你报价和排期。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#pricing">先看报价 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#works">再看一遍样片</a>
+      </div>
+      <div class="contact-lines">
+        <span><b>闲鱼 / 猪八戒：</b>搜索「小鲸不加班」</span>
+        <span><b>抖音：</b>@小鲸不加班</span>
+      </div>
+      <p class="fine">只走平台担保交易；不私下转账。AI 生成内容按平台要求标识。样片为自制 IP 演示，不代表客户案例。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>
+      <b>小鲸不加班</b> · AI 虚拟形象与动画短视频<br>
+      © 2026 小鲸不加班。本页为作品集与报价说明；不承诺流量、涨粉或收益。
+    </div>
+    <div class="footer-links">
+      <a href="#works">作品</a>
+      <a href="#pricing">报价</a>
+      <a href="#process">流程</a>
+      <a href="#faq">FAQ</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.querySelector('header');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var btn = document.getElementById('menuBtn');
+  var panel = document.getElementById('mobilePanel');
+  if (btn && panel) {
+    btn.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '✕' : '☰';
+    });
+    panel.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        panel.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        btn.textContent = '☰';
+      });
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // only one video plays at a time
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+  vids.forEach(function(v){
+    v.addEventListener('play', function(){
+      vids.forEach(function(o){ if (o !== v) o.pause(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
